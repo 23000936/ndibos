@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ndibo's Hair Cut Salon</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .service-card:hover .service-overlay { opacity: 1; }
+        .time-slot.selected { background-color: #D4AF37; color: white; border-color: #D4AF37; }
+        .barber-pole {
+            background: repeating-linear-gradient(45deg, #DC2626, #DC2626 10px, #FFFFFF 10px, #FFFFFF 20px, #2563EB 20px, #2563EB 30px, #FFFFFF 30px, #FFFFFF 40px);
+        }
+    </style>
+</head>
+<body class="font-sans text-gray-800 bg-gray-50">
+
+<!-- NAVIGATION -->
+<nav class="fixed w-full z-50 bg-[#1a1a1a]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex justify-between items-center h-20">
+            <div class="flex items-center space-x-2">
+                <div class="w-10 h-10 rounded-full barber-pole border-2 border-white"></div>
+                <span class="font-serif text-2xl font-bold text-white tracking-wide">NDIBO'S</span>
+            </div>
+            <div class="hidden md:flex space-x-8">
+                <a href="#services" class="text-white hover:text-[#D4AF37] transition-colors">Services</a>
+                <a href="#about" class="text-white hover:text-[#D4AF37] transition-colors">About</a>
+                <a href="#booking" class="text-white hover:text-[#D4AF37] transition-colors">Book Now</a>
+                <a href="#branches" class="text-white hover:text-[#D4AF37] transition-colors">Branches</a>
+            </div>
+            <button onclick="document.getElementById('booking').scrollIntoView({behavior: 'smooth'})" class="bg-[#D4AF37] hover:bg-[#B8941F] text-white px-6 py-2 rounded-full font-medium transition-all">Book Appointment</button>
+        </div>
+    </div>
+</nav>
+
+<!-- HERO SECTION -->
+<section class="h-screen flex items-center justify-center relative bg-gray-900">
+    <div class="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-gray-50"></div>
+    <div class="text-center text-white px-4 relative z-10 pt-20">
+        <div class="w-24 h-24 mx-auto mb-6 rounded-full barber-pole border-4 border-white shadow-2xl"></div>
+        <h1 class="font-serif text-5xl md:text-7xl lg:text-8xl font-bold mb-6 leading-tight">NDIBO'S<br><span class="text-[#D4AF37] italic">Barber Shop</span></h1>
+        <p class="text-xl md:text-2xl mb-10 max-w-2xl mx-auto text-gray-200 font-light">Every cut tells a story. Experience precision grooming at its finest.</p>
+        <div class="flex flex-col sm:flex-row gap-4 justify-center">
+            <button onclick="document.getElementById('booking').scrollIntoView({behavior: 'smooth'})" class="bg-[#D4AF37] hover:bg-[#B8941F] text-white px-8 py-4 rounded-full text-lg font-semibold transition-all shadow-2xl">Book Your Cut</button>
+            <button onclick="document.getElementById('services').scrollIntoView({behavior: 'smooth'})" class="border-2 border-white text-white hover:bg-white hover:text-[#1a1a1a] px-8 py-4 rounded-full text-lg font-semibold transition-all">View Services</button>
+        </div>
+    </div>
+</section>
+
+<!-- STATS -->
+<section class="py-20 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-2 gap-8 text-center">
+            <div class="p-6">
+                <div class="text-4xl font-serif font-bold text-[#D4AF37] mb-2">8+</div>
+                <div class="text-gray-600">Years Experience</div>
+            </div>
+            <div class="p-6">
+                <div class="text-4xl font-serif font-bold text-[#D4AF37] mb-2">4.9</div>
+                <div class="text-gray-600">Google Rating</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services" class="py-24 bg-gray-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-16">
+            <h2 class="font-serif text-4xl md:text-5xl font-bold text-[#1a1a1a] mb-4">Our Services</h2>
+            <div class="w-24 h-1 bg-[#D4AF37] mx-auto"></div>
+            <p class="mt-4 text-gray-600 max-w-2xl mx-auto">Quality cuts at affordable prices</p>
+        </div>
+
+        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+            <!-- Hair Cut R45 -->
+            <div class="bg-white rounded-2xl shadow-lg p-6 text-center">
+                <div class="w-16 h-16 mx-auto mb-4 bg-[#D4AF37] rounded-full flex items-center justify-center text-white text-2xl">
+                    <i class="fas fa-cut"></i>
+                </div>
+                <h3 class="font-serif text-xl font-bold mb-2">Hair Cut</h3>
+                <p class="text-[#D4AF37] font-bold text-2xl mb-2">R45</p>
+                <p class="text-gray-600 text-sm mb-4">Precision haircut with styling</p>
+                <button onclick="selectService('Hair Cut', 45)" class="w-full bg-[#1a1a1a] text-white py-2 rounded-lg hover:bg-[#D4AF37] transition-colors">Book Now</button>
+            </div>
+
+            <!-- Hair Cut + Dye R55 -->
+            <div class="bg-white rounded-2xl shadow-lg p-6 text-center">
+                <div class="w-16 h-16 mx-auto mb-4 bg-[#D4AF37] rounded-full flex items-center justify-center text-white text-2xl">
+                    <i class="fas fa-paint-brush"></i>
+                </div>
+                <h3 class="font-serif text-xl font-bold mb-2">Hair Cut + Dye</h3>
+                <p class="text-[#D4AF37] font-bold text-2xl mb-2">R55</p>
+                <p class="text-gray-600 text-sm mb-4">Complete transformation with color</p>
+                <button onclick="selectService('Hair Cut + Dye', 55)" class="w-full bg-[#1a1a1a] text-white py-2 rounded-lg hover:bg-[#D4AF37] transition-colors">Book Now</button>
+            </div>
+
+            <!-- Beard Sculpting R15 -->
+            <div class="bg-white rounded-2xl shadow-lg p-6 text-center">
+                <div class="w-16 h-16 mx-auto mb-4 bg-[#D4AF37] rounded-full flex items-center justify-center text-white text-2xl">
+                    <i class="fas fa-user-tie"></i>
+                </div>
+                <h3 class="font-serif text-xl font-bold mb-2">Beard Sculpting</h3>
+                <p class="text-[#D4AF37] font-bold text-2xl mb-2">R15</p>
+                <p class="text-gray-600 text-sm mb-4">Expert beard shaping and trimming</p>
+                <button onclick="selectService('Beard Sculpting', 15)" class="w-full bg-[#1a1a1a] text-white py-2 rounded-lg hover:bg-[#D4AF37] transition-colors">Book Now</button>
+            </div>
+
+            <!-- Royal Shave R30 -->
+            <div class="bg-white rounded-2xl shadow-lg p-6 text-center">
+                <div class="w-16 h-16 mx-auto mb-4 bg-[#D4AF37] rounded-full flex items-center justify-center text-white text-2xl">
+                    <i class="fas fa-magic"></i>
+                </div>
+                <h3 class="font-serif text-xl font-bold mb-2">Royal Shave</h3>
+                <p class="text-[#D4AF37] font-bold text-2xl mb-2">R30</p>
+                <p class="text-gray-600 text-sm mb-4">Traditional straight razor shave</p>
+                <button onclick="selectService('Royal Shave', 30)" class="w-full bg-[#1a1a1a] text-white py-2 rounded-lg hover:bg-[#D4AF37] transition-colors">Book Now</button>
+            </div>
+
+            <!-- Hair Dye Only R15 -->
+            <div class="bg-white rounded-2xl shadow-lg p-6 text-center md:col-span-2 lg:col-span-1">
+                <div class="w-16 h-16 mx-auto mb-4 bg-[#D4AF37] rounded-full flex items-center justify-center text-white text-2xl">
+                    <i class="fas fa-spray-can"></i>
+                </div>
+                <h3 class="font-serif text-xl font-bold mb-2">Hair Dye Only</h3>
+                <p class="text-[#D4AF37] font-bold text-2xl mb-2">R15</p>
+                <p class="text-gray-600 text-sm mb-4">Professional hair coloring</p>
+                <button onclick="selectService('Hair Dye Only', 15)" class="w-full bg-[#1a1a1a] text-white py-2 rounded-lg hover:bg-[#D4AF37] transition-colors">Book Now</button>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- BOOKING SECTION -->
+<section id="booking" class="py-24 bg-[#1a1a1a] text-white">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-12">
+            <h2 class="font-serif text-4xl md:text-5xl font-bold mb-4">Book Your Appointment</h2>
+            <p class="text-gray-400">Choose your service, branch, date and time</p>
+        </div>
+
+        <div class="bg-white text-gray-800 rounded-3xl shadow-2xl p-8 md:p-12">
+            <form id="bookingForm" onsubmit="handleBooking(event); return false;">
+                
+                <!-- Step 1: Service -->
+                <div class="mb-8">
+                    <h3 class="text-xl font-bold mb-4">1. Select Service</h3>
+                    <div class="grid gap-3">
+                        <label class="flex items-center justify-between p-4 border-2 border-gray-200 rounded-xl cursor-pointer hover:border-[#D4AF37] transition-all service-label" onclick="selectServiceLabel(this)">
+                            <span class="font-semibold">Hair Cut</span>
+                            <span class="text-[#D4AF37] font-bold">R45</span>
+                            <input type="radio" name="service" value="Hair Cut - R45" class="hidden">
+                        </label>
+                        <label class="flex items-center justify-between p-4 border-2 border-gray-200 rounded-xl cursor-pointer hover:border-[#D4AF37] transition-all service-label" onclick="selectServiceLabel(this)">
+                            <span class="font-semibold">Hair Cut + Dye</span>
+                            <span class="text-[#D4AF37] font-bold">R55</span>
+                            <input type="radio" name="service" value="Hair Cut + Dye - R55" class="hidden">
+                        </label>
+                        <label class="flex items-center justify-between p-4 border-2 border-gray-200 rounded-xl cursor-pointer hover:border-[#D4AF37] transition-all service-label" onclick="selectServiceLabel(this)">
+                            <span class="font-semibold">Beard Sculpting</span>
+                            <span class="text-[#D4AF37] font-bold">R15</span>
+                            <input type="radio" name="service" value="Beard Sculpting - R15" class="hidden">
+                        </label>
+                        <label class="flex items-center justify-between p-4 border-2 border-gray-200 rounded-xl cursor-pointer hover:border-[#D4AF37] transition-all service-label" onclick="selectServiceLabel(this)">
+                            <span class="font-semibold">Royal Shave</span>
+                            <span class="text-[#D4AF37] font-bold">R30</span>
+                            <input type="radio" name="service" value="Royal Shave - R30" class="hidden">
+                        </label>
+                        <label class="flex items-center justify-between p-4 border-2 border-gray-200 rounded-xl cursor-pointer hover:border-[#D4AF37] transition-all service-label" onclick="selectServiceLabel(this)">
+                            <span class="font-semibold">Hair Dye Only</span>
+                            <span class="text-[#D4AF37] font-bold">R15</span>
+                            <input type="radio" name="service" value="Hair Dye Only - R15" class="hidden">
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Step 2: Branch -->
+                <div class="mb-8">
+                    <h3 class="text-xl font-bold mb-4">2. Select Branch</h3>
+                    <div class="grid gap-3">
+                        <label class="p-4 border-2 border-gray-200 rounded-xl cursor-pointer hover:border-[#D4AF37] transition-all branch-label" onclick="selectBranchLabel(this)">
+                            <div class="flex justify-between items-center">
+                                <div>
+                                    <div class="font-bold">Mpandoni Branch</div>
+                                    <div class="text-sm text-gray-500">Tue, Thu, Sat: 07:20-19:00</div>
+                                </div>
+                                <input type="radio" name="branch" value="Mpandoni Branch" class="hidden">
+                            </div>
+                        </label>
+                        <label class="p-4 border-2 border-gray-200 rounded-xl cursor-pointer hover:border-[#D4AF37] transition-all branch-label" onclick="selectBranchLabel(this)">
+                            <div class="flex justify-between items-center">
+                                <div>
+                                    <div class="font-bold">Begwa Branch</div>
+                                    <div class="text-sm text-gray-500">Mon, Wed, Fri: 09:00-19:00</div>
+                                </div>
+                                <input type="radio" name="branch" value="Begwa Branch" class="hidden">
+                            </div>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Step 3: Date & Time -->
+                <div class="mb-8">
+                    <h3 class="text-xl font-bold mb-4">3. Date & Time</h3>
+                    <div class="grid md:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-sm font-medium mb-2">Date</label>
+                            <input type="date" id="dateInput" required class="w-full border-2 border-gray-200 rounded-xl px-4 py-3 focus:border-[#D4AF37] focus:outline-none">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium mb-2">Time</label>
+                            <select id="timeInput" required class="w-full border-2 border-gray-200 rounded-xl px-4 py-3 focus:border-[#D4AF37] focus:outline-none">
+                                <option value="">Select time</option>
+                                <option value="07:30">07:30</option>
+                                <option value="08:00">08:00</option>
+                                <option value="08:30">08:30</option>
+                                <option value="09:00">09:00</option>
+                                <option value="09:30">09:30</option>
+                                <option value="10:00">10:00</option>
+                                <option value="10:30">10:30</option>
+                                <option value="11:00">11:00</option>
+                                <option value="11:30">11:30</option>
+                                <option value="12:00">12:00</option>
+                                <option value="12:30">12:30</option>
+                                <option value="13:00">13:00</option>
+                                <option value="13:30">13:30</option>
+                                <option value="14:00">14:00</option>
+                                <option value="14:30">14:30</option>
+                                <option value="15:00">15:00</option>
+                                <option value="15:30">15:30</option>
+                                <option value="16:00">16:00</option>
+                                <option value="16:30">16:30</option>
+                                <option value="17:00">17:00</option>
+                                <option value="17:30">17:30</option>
+                                <option value="18:00">18:00</option>
+                                <option value="18:30">18:30</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Step 4: Details -->
+                <div class="mb-8">
+                    <h3 class="text-xl font-bold mb-4">4. Your Details</h3>
+                    <div class="space-y-4">
+                        <input type="text" id="nameInput" placeholder="Full Name" required class="w-full border-2 border-gray-200 rounded-xl px-4 py-3 focus:border-[#D4AF37] focus:outline-none">
+                        <input type="tel" id="phoneInput" placeholder="Phone Number (e.g., 081 865 0310)" required class="w-full border-2 border-gray-200 rounded-xl px-4 py-3 focus:border-[#D4AF37] focus:outline-none">
+                        <textarea id="notesInput" placeholder="Special requests (optional)" rows="3" class="w-full border-2 border-gray-200 rounded-xl px-4 py-3 focus:border-[#D4AF37] focus:outline-none"></textarea>
+                    </div>
+                </div>
+
+                <button type="submit" class="w-full bg-[#D4AF37] text-white py-4 rounded-xl font-bold text-lg hover:bg-[#B8941F] transition-colors shadow-lg">Confirm Booking</button>
+            </form>
+        </div>
+    </div>
+</section>
+
+<!-- NDIBO PROFILE -->
+<section id="about" class="py-24 bg-white">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-16">
+            <h2 class="font-serif text-4xl md:text-5xl font-bold text-[#1a1a1a] mb-4">Meet The Master</h2>
+            <div class="w-24 h-1 bg-[#D4AF37] mx-auto"></div>
+        </div>
+        <div class="bg-gray-50 rounded-3xl p-8 md:p-12 shadow-xl text-center">
+            <div class="w-32 h-32 mx-auto mb-6 rounded-full bg-[#D4AF37] flex items-center justify-center text-white text-4xl font-serif font-bold border-4 border-white shadow-lg">N</div>
+            <h3 class="font-serif text-3xl font-bold mb-2">Ndibo</h3>
+            <p class="text-[#D4AF37] text-xl mb-4">Master Barber & Founder</p>
+            <p class="text-gray-600 mb-6 leading-relaxed max-w-2xl mx-auto">
+                With over 8 years of experience, Ndibo has built a reputation for precision cuts and exceptional service. 
+                His passion for barbering started at a young age and has grown into two successful branches serving the community. 
+                Every client leaves his chair looking sharp and feeling confident.
+            </p>
+            <div class="flex justify-center space-x-4">
+                <a href="#" class="w-10 h-10 rounded-full bg-[#1a1a1a] text-white flex items-center justify-center hover:bg-[#D4AF37] transition-colors"><i class="fab fa-facebook-f"></i></a>
+                <a href="#" class="w-10 h-10 rounded-full bg-[#1a1a1a] text-white flex items-center justify-center hover:bg-[#D4AF37] transition-colors"><i class="fab fa-instagram"></i></a>
+                <a href="#" class="w-10 h-10 rounded-full bg-[#1a1a1a] text-white flex items-center justify-center hover:bg-[#D4AF37] transition-colors"><i class="fab fa-whatsapp"></i></a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- BRANCHES -->
+<section id="branches" class="py-24 bg-gray-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-16">
+            <h2 class="font-serif text-4xl md:text-5xl font-bold text-[#1a1a1a] mb-4">Our Branches</h2>
+            <div class="w-24 h-1 bg-[#D4AF37] mx-auto"></div>
+            <p class="mt-4 text-gray-600">Two locations to serve you better</p>
+        </div>
+        
+        <div class="grid md:grid-cols-2 gap-8">
+            <!-- Mpandoni Branch -->
+            <div class="bg-white rounded-2xl shadow-lg p-8">
+                <div class="w-16 h-16 mb-4 bg-[#D4AF37] rounded-full flex items-center justify-center text-white text-2xl">
+                    <i class="fas fa-store"></i>
+                </div>
+                <h3 class="font-serif text-2xl font-bold mb-4">Mpandoni Branch</h3>
+                <div class="space-y-2 text-gray-600">
+                    <p><i class="far fa-clock text-[#D4AF37] mr-2"></i><strong>Tue, Thu, Sat:</strong> 07:20 - 19:00</p>
+                    <p class="text-gray-400"><i class="far fa-clock mr-2"></i>Mon, Wed, Fri: Closed</p>
+                    <p class="text-gray-400"><i class="far fa-clock mr-2"></i>Sunday: Closed</p>
+                    <p class="pt-4 border-t mt-4"><i class="fas fa-map-marker-alt text-[#D4AF37] mr-2"></i>Mpandoni Location</p>
+                    <p><i class="fas fa-phone text-[#D4AF37] mr-2"></i>+27 81 865 0310</p>
+                </div>
+            </div>
+
+            <!-- Begwa Branch -->
+            <div class="bg-white rounded-2xl shadow-lg p-8">
+                <div class="w-16 h-16 mb-4 bg-[#D4AF37] rounded-full flex items-center justify-center text-white text-2xl">
+                    <i class="fas fa-store-alt"></i>
+                </div>
+                <h3 class="font-serif text-2xl font-bold mb-4">Begwa Branch</h3>
+                <div class="space-y-2 text-gray-600">
+                    <p><i class="far fa-clock text-[#D4AF37] mr-2"></i><strong>Mon, Wed, Fri:</strong> 09:00 - 19:00</p>
+                    <p class="text-gray-400"><i class="far fa-clock mr-2"></i>Tue, Thu, Sat: Closed</p>
+                    <p class="text-gray-400"><i class="far fa-clock mr-2"></i>Sunday: Closed</p>
+                    <p class="pt-4 border-t mt-4"><i class="fas fa-map-marker-alt text-[#D4AF37] mr-2"></i>Ha Begwa Location</p>
+                    <p><i class="fas fa-phone text-[#D4AF37] mr-2"></i>+27 81 865 0310</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="bg-[#1a1a1a] text-white py-16">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid md:grid-cols-3 gap-8 mb-12 text-center md:text-left">
+            <div>
+                <div class="flex items-center justify-center md:justify-start space-x-2 mb-4">
+                    <div class="w-8 h-8 rounded-full barber-pole border-2 border-white"></div>
+                    <span class="font-serif text-2xl font-bold">NDIBO'S</span>
+                </div>
+                <p class="text-gray-400">Every cut tells a story. Mastering the art of grooming since 2015.</p>
+            </div>
+            <div>
+                <h4 class="font-bold text-lg mb-4">Contact</h4>
+                <ul class="space-y-2 text-gray-400">
+                    <li><i class="fas fa-phone mr-2"></i> +27 81 865 0310</li>
+                    <li><i class="fab fa-facebook mr-2"></i> Ndivho Ndibo's</li>
+                    <li><i class="fas fa-map-marker-alt mr-2"></i> Mpandoni & HaBegwa</li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="font-bold text-lg mb-4">Follow Us</h4>
+                <div class="flex justify-center md:justify-start space-x-4">
+                    <a href="#" class="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center hover:bg-[#D4AF37] transition-colors"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#" class="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center hover:bg-[#D4AF37] transition-colors"><i class="fab fa-instagram"></i></a>
+                    <a href="#" class="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center hover:bg-[#D4AF37] transition-colors"><i class="fab fa-whatsapp"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="border-t border-gray-800 pt-8 text-center text-gray-500">
+            <p>&copy; 2024 Ndibo's Hair Salon. All rights reserved.</p>
+        </div>
+    </div>
+</footer>
+
+<!-- SUCCESS MODAL -->
+<div id="successModal" class="fixed inset-0 bg-black bg-opacity-50 z-50 hidden flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl p-8 max-w-md w-full text-center">
+        <div class="w-20 h-20 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-6">
+            <i class="fas fa-check text-green-500 text-3xl"></i>
+        </div>
+        <h3 class="font-serif text-2xl font-bold mb-2">Booking Confirmed!</h3>
+        <p class="text-gray-600 mb-6">Your appointment has been scheduled.</p>
+        <div id="bookingDetails" class="bg-gray-50 rounded-xl p-4 mb-6 text-left text-sm"></div>
+        <button onclick="closeModal()" class="w-full bg-[#1a1a1a] text-white py-3 rounded-xl font-semibold hover:bg-gray-800 transition-colors">Done</button>
+    </div>
+</div>
+
+<script>
+    // Set minimum date to today
+    document.getElementById('dateInput').min = new Date().toISOString().split('T')[0];
+
+    function selectService(service, price) {
+        document.getElementById('booking').scrollIntoView({behavior: 'smooth'});
+        // Select the radio button
+        const radios = document.querySelectorAll('input[name=\"service\"]');
+        radios.forEach(radio => {
+            if (radio.value.includes(service)) {
+                radio.checked = true;
+                radio.parentElement.classList.add('border-[#D4AF37]', 'bg-[#D4AF37]', 'bg-opacity-10');
+            }
+        });
+    }
+
+    function selectServiceLabel(label) {
+        document.querySelectorAll('.service-label').forEach(l => {
+            l.classList.remove('border-[#D4AF37]', 'bg-[#D4AF37]', 'bg-opacity-10');
+            l.classList.add('border-gray-200');
+        });
+        label.classList.remove('border-gray-200');
+        label.classList.add('border-[#D4AF37]', 'bg-[#D4AF37]', 'bg-opacity-10');
+        label.querySelector('input').checked = true;
+    }
+
+    function selectBranchLabel(label) {
+        document.querySelectorAll('.branch-label').forEach(l => {
+            l.classList.remove('border-[#D4AF37]', 'bg-[#D4AF37]', 'bg-opacity-10');
+            l.classList.add('border-gray-200');
+        });
+        label.classList.remove('border-gray-200');
+        label.classList.add('border-[#D4AF37]', 'bg-[#D4AF37]', 'bg-opacity-10');
+        label.querySelector('input').checked = true;
+    }
+
+    function handleBooking(e) {
+        e.preventDefault();
+        
+        const service = document.querySelector('input[name=\"service\"]:checked')?.value || 'Not selected';
+        const branch = document.querySelector('input[name=\"branch\"]:checked')?.value || 'Not selected';
+        const date = document.getElementById('dateInput').value;
+        const time = document.getElementById('timeInput').value;
+        const name = document.getElementById('nameInput').value;
+        const phone = document.getElementById('phoneInput').value;
+        
+        if (!service || service === 'Not selected') { alert('Please select a service'); return; }
+        if (!branch || branch === 'Not selected') { alert('Please select a branch'); return; }
+        if (!date) { alert('Please select a date'); return; }
+        if (!time) { alert('Please select a time'); return; }
+        if (!name || !phone) { alert('Please fill in your details'); return; }
+        
+        const details = `
+            <p><strong>Service:</strong> ${service}</p>
+            <p><strong>Branch:</strong> ${branch}</p>
+            <p><strong>Date:</strong> ${date}</p>
+            <p><strong>Time:</strong> ${time}</p>
+            <p><strong>Name:</strong> ${name}</p>
+            <p><strong>Phone:</strong> ${phone}</p>
+        `;
+        
+        document.getElementById('bookingDetails').innerHTML = details;
+        document.getElementById('successModal').classList.remove('hidden');
+    }
+
+    function closeModal() {
+        document.getElementById('successModal').classList.add('hidden');
+        document.getElementById('bookingForm').reset();
+        document.querySelectorAll('.service-label, .branch-label').forEach(l => {
+            l.classList.remove('border-[#D4AF37]', 'bg-[#D4AF37]', 'bg-opacity-10');
+            l.classList.add('border-gray-200');
+        });
+    }
+
+    // Close modal on outside click
+    document.getElementById('successModal').addEventListener('click', function(e) {
+        if (e.target === this) closeModal();
+    });
+</script>
+
+</body>
+</html>
+
